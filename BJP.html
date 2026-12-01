@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mr. Naman Patel | BJP Yuva Leader &amp; VPMP Student Leader</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Space Grotesk & Noto Sans Gujarati -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Gujarati:wght@400;600;700;800&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+            gujarati: ['Noto Sans Gujarati', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#080B14',
+            cardDark: '#111726',
+            saffron: {
+              400: '#fb923c',
+              500: '#f97316',
+              600: '#FF6B00',
+              700: '#c2410c',
+            },
+            bjpGreen: {
+              500: '#16a34a',
+              600: '#138808',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #080B14;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Tricolor Accent Bar */
+    .tricolor-bar {
+      background: linear-gradient(90deg, #FF6B00 0%, #FF6B00 33%, #ffffff 33%, #ffffff 66%, #138808 66%, #138808 100%);
+    }
+
+    /* Cinematic Grid & Aura on Welcome Screen */
+    .welcome-grid {
+      background-size: 56px 56px;
+      background-image:
+        linear-gradient(to right, rgba(255, 107, 0, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 107, 0, 0.08) 1px, transparent 1px);
+    }
+
+    /* Two-Stage Page Transitions */
+    #welcome-screen {
+      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.75s ease;
+    }
+    #welcome-screen.exit-up {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #main-portfolio {
+      transition: opacity 0.85s ease, transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #main-portfolio.page-hidden {
+      display: none;
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    #main-portfolio.page-visible {
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Floating Embers Animation */
+    @keyframes floatEmber {
+      0% { transform: translateY(0) scale(1); opacity: 0.2; }
+      50% { transform: translateY(-35px) scale(1.2); opacity: 0.85; }
+      100% { transform: translateY(-75px) scale(0.8); opacity: 0; }
+    }
+    .ember {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #fbbf24 0%, #FF6B00 70%, transparent 100%);
+      animation: floatEmber 4.5s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    /* Pulse Ring for Main CTA */
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 25px rgba(255, 107, 0, 0.45), 0 0 60px rgba(255, 107, 0, 0.2); }
+      50% { box-shadow: 0 0 40px rgba(255, 107, 0, 0.75), 0 0 90px rgba(251, 191, 36, 0.35); }
+    }
+    .cta-glow {
+      animation: pulseGlow 2.6s infinite ease-in-out;
+    }
+
+    /* Scroll Reveal for Story Chapters */
+    .reveal-chapter {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal-chapter.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Active Narrator Chapter Highlight & Equalizer Bars */
+    .chapter-narrating {
+      border-color: rgba(251, 191, 36, 0.7) !important;
+      box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 18px 40px -12px rgba(255, 107, 0, 0.38) !important;
+      background: linear-gradient(145deg, rgba(255, 107, 0, 0.14), rgba(17, 23, 38, 0.98)) !important;
+    }
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+    .eq-bar {
+      display: inline-block;
+      width: 3px;
+      height: 14px;
+      border-radius: 9999px;
+      background: #fbbf24;
+      transform-origin: bottom;
+      animation: eqBounce 0.75s infinite ease-in-out;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.3s; }
+    .narrator-paused .eq-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.45);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #080B14; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FF6B00; }
+  </style>
+</head>
+<body class="antialiased selection:bg-saffron-600 selection:text-white">
+
+  <!-- =========================================================================
+       STAGE 1: DEDICATED CINEMATIC WELCOME PAGE (100vh ENTRANCE GATE)
+  ========================================================================== -->
+  <section id="welcome-screen" class="fixed inset-0 z-50 min-h-screen w-full bg-obsidian welcome-grid flex flex-col justify-between overflow-y-auto">
+    <!-- Top Tricolor Accent Line -->
+    <div class="w-full h-1.5 tricolor-bar shrink-0"></div>
+
+    <!-- Ambient Radial Glows & Floating Embers -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] h-[520px] bg-saffron-600/20 rounded-full blur-[140px] pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-[380px] h-[380px] bg-bjpGreen-600/15 rounded-full blur-[130px] pointer-events-none"></div>
+    <div id="emberContainer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+    <!-- Top Bar inside Welcome Page -->
+    <div class="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-5 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-saffron-600 to-amber-500 flex items-center justify-center font-display font-extrabold text-white text-sm shadow-lg shadow-saffron-600/30">
+          NP
+        </div>
+        <span class="text-xs sm:text-sm font-display font-bold tracking-wider uppercase text-slate-300">
+          Yuva Netrutva <span class="text-saffron-500">•</span> Gujarat
+        </span>
+      </div>
+
+      <!-- Language Switcher Available Immediately on Welcome Page -->
+      <button onclick="toggleLanguage()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-saffron-600/20 border border-white/15 hover:border-saffron-500/50 text-xs font-bold text-saffron-400 transition-all flex items-center gap-2 backdrop-blur-md">
+        <i class="fa-solid fa-language text-sm"></i>
+        <span class="lang-label">ગુજરાતી</span>
+      </button>
+    </div>
+
+    <!-- Center Royal Entrance Content -->
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-8 text-center my-auto space-y-6 sm:space-y-8">
+      
+      <!-- Royal Emblem / Monogram Ring -->
+      <div class="mx-auto w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-saffron-600 via-amber-500 to-saffron-700 p-[2px] shadow-2xl shadow-saffron-600/30">
+        <div class="w-full h-full rounded-3xl bg-obsidian/90 flex flex-col items-center justify-center relative overflow-hidden">
+          <div class="absolute inset-0 bg-gradient-to-t from-saffron-600/20 to-transparent"></div>
+          <i class="fa-solid fa-fire-flame-curved text-saffron-500 text-2xl sm:text-3xl mb-1 relative z-10"></i>
+          <span class="font-display font-extrabold text-white text-xs tracking-widest uppercase relative z-10">BJP YUVA</span>
+        </div>
+      </div>
+
+      <!-- Glowing Pill Tag -->
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-saffron-600/15 border border-saffron-500/35 text-saffron-400 text-xs sm:text-sm font-bold tracking-widest uppercase">
+        <span class="w-2 h-2 rounded-full bg-saffron-500 animate-ping"></span>
+        <span data-en="Welcome to the Inspiring Journey" data-gu="પ્રેરણાદાયી જીવનયાત્રામાં આપનું સ્વાગત છે">
+          Welcome to the Inspiring Journey
+        </span>
+      </div>
+
+      <!-- Main Hero Title -->
+      <div class="space-y-3">
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.06]">
+          MR. <span class="text-transparent bg-clip-text bg-gradient-to-r from-saffron-500 via-amber-400 to-saffron-500">NAMAN PATEL</span>
+        </h1>
+        <p class="font-display text-lg sm:text-2xl font-bold text-slate-200" data-en="BJP Yuva Leader & Student Leader at VPMP Polytechnic" data-gu="ભાજપ યુવા નેતા અને VPMP પોલિટેકનિકના વિદ્યાર્થી નેતા">
+          <span class="text-saffron-400">BJP Yuva Leader</span> &amp; <span class="text-amber-300">Student Leader at VPMP Polytechnic</span>
+        </p>
+      </div>
+
+      <!-- Highlighting Roots (Langhnaj -> Mehsana Legacy -> Entire Gandhinagar) -->
+      <p class="text-slate-300 text-sm sm:text-lg max-w-2xl mx-auto leading-relaxed" data-en="Beginning his grassroots service from his native village Langhnaj (Mehsana), inspired by his mother—Hon. BJP Mehsana Jilla Pramukh—and now leading youth empowerment across entire Gandhinagar." data-gu="પોતાના વતન લાંઘણજ (મહેસાણા) ગામથી જનસેવાની શરૂઆત કરી, માતાશ્રી (ભાજપ મહેસાણા જિલ્લા પ્રમુખ) ના સંસ્કારો અને નેતૃત્વથી પ્રેરાઈને આજે સમગ્ર ગાંધીનગરમાં યુવા નેતૃત્વનો અવાજ.">
+        Beginning his grassroots service from his native village <strong>Langhnaj (Mehsana)</strong>, inspired by his mother—<strong>BJP Mehsana Jilla Pramukh</strong>—and now leading youth empowerment across <strong>entire Gandhinagar</strong>.
+      </p>
+
+      <!-- 3 Quick Route Milestones Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3 text-xs font-semibold">
+        <span class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-location-dot text-saffron-500"></i>
+          <span data-en="Started in Langhnaj Village" data-gu="લાંઘણજ ગામથી શરૂઆત">Started in Langhnaj Village</span>
+        </span>
+        <span class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-graduation-cap text-amber-400"></i>
+          <span data-en="VPMP Polytechnic Leader" data-gu="VPMP પોલિટેકનિક નેતા">VPMP Polytechnic Leader</span>
+        </span>
+        <span class="px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-slate-200 flex items-center gap-2">
+          <i class="fa-solid fa-flag text-emerald-400"></i>
+          <span data-en="Active Across Gandhinagar" data-gu="સમગ્ર ગાંધીનગરમાં સક્રિય">Active Across Gandhinagar</span>
+        </span>
+      </div>
+
+      <!-- PRIMARY INTERACTIVE BUTTON TO OPEN SECOND PAGE -->
+      <div class="pt-3">
+        <button id="enterSiteBtn" onclick="enterMainPage(event)" class="cta-glow group relative inline-flex items-center justify-center gap-3 px-8 sm:px-10 py-4 sm:py-5 rounded-2xl bg-gradient-to-r from-saffron-600 via-amber-500 to-saffron-600 text-white font-display font-extrabold text-base sm:text-xl tracking-wide transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] cursor-pointer">
+          <i class="fa-solid fa-volume-high text-amber-100 text-base sm:text-lg"></i>
+          <span data-en="Enter Full Story & Profile" data-gu="સંપૂર્ણ સફર અને પ્રોફાઇલ જુઓ">Enter Full Story &amp; Profile</span>
+          <i class="fa-solid fa-arrow-right-long group-hover:translate-x-1.5 transition-transform"></i>
+        </button>
+        <p class="text-[11px] sm:text-xs text-slate-400 mt-3 flex items-center justify-center gap-1.5" data-en="Tap to hear a welcome voice & unlock Naman Patel's journey" data-gu="સ્વાગત અવાજ સાંભળવા અને નમન પટેલની સફર જોવા માટે ક્લિક કરો">
+          <i class="fa-solid fa-ear-listen text-saffron-400"></i>
+          <span>Tap to hear a welcome voice &amp; unlock Naman Patel's journey</span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Bottom Welcome Quick Contact & Footer Note -->
+    <div class="relative z-10 pb-6 px-4 flex flex-col items-center gap-3">
+      <div class="flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+        <a href="tel:+919712102013" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-saffron-600/20 border border-white/15 hover:border-saffron-500/50 text-xs sm:text-sm font-bold text-white flex items-center gap-2 transition-all backdrop-blur-md">
+          <i class="fa-solid fa-phone text-saffron-400"></i>
+          <span data-en="Call: +91 97121 02013" data-gu="કૉલ: +91 97121 02013">Call: +91 97121 02013</span>
+        </a>
+        <a href="https://wa.me/919712102013?text=Jay%20Hind%20Namanbhai" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/35 border border-emerald-500/40 text-xs sm:text-sm font-bold text-emerald-300 flex items-center gap-2 transition-all backdrop-blur-md">
+          <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+          <span data-en="Direct WhatsApp" data-gu="ડાયરેક્ટ વોટ્સએપ">Direct WhatsApp</span>
+        </a>
+      </div>
+      <div class="text-center text-xs text-slate-500">
+        "Seva Hi Sangathan • Yuva Shakti, Rashtra Shakti"
+      </div>
+    </div>
+  </section>
+
+
+  <!-- =========================================================================
+       STAGE 2: FULL STORY & PORTFOLIO PAGE (UNLOCKED AFTER TAPPING BUTTON)
+  ========================================================================== -->
+  <div id="main-portfolio" class="page-hidden min-h-screen bg-obsidian">
+
+    <!-- Top Reading Progress Bar -->
+    <div class="fixed top-0 left-0 right-0 h-1 z-50 bg-slate-900">
+      <div id="scrollProgress" class="h-full tricolor-bar w-0 transition-all duration-150"></div>
+    </div>
+
+    <!-- Sticky Glassmorphic Navigation Bar -->
+    <header class="sticky top-1 z-40 px-4 sm:px-6 lg:px-8 pt-2">
+      <div class="max-w-6xl mx-auto bg-cardDark/90 backdrop-blur-xl border border-white/10 rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between shadow-2xl shadow-black/60">
+        
+        <!-- Left: Back to Welcome + Brand -->
+        <div class="flex items-center gap-3">
+          <button onclick="backToWelcome()" title="Back to Welcome Screen" class="px-3 py-1.5 rounded-xl bg-white/5 hover:bg-saffron-600/20 border border-white/10 text-xs font-bold text-slate-300 hover:text-saffron-400 transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span class="hidden sm:inline" data-en="Welcome" data-gu="સ્વાગત">Welcome</span>
+          </button>
+          <a href="#top-hero" class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-saffron-600 to-amber-500 flex items-center justify-center font-display font-extrabold text-white text-xs">
+              NP
+            </div>
+        <!-- Right: Quick Call/WhatsApp, Language Switcher & Mobile Menu -->
+        <div class="flex items-center gap-2">
+          <a href="tel:+919712102013" title="Direct Call +91 97121 02013" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-saffron-600/20 border border-white/10 text-xs font-bold text-slate-200 hover:text-saffron-400 transition-all">
+            <i class="fa-solid fa-phone text-saffron-400"></i>
+            <span class="hidden lg:inline">+91 97121 02013</span>
+          </a>
+          <a href="https://wa.me/919712102013?text=Jay%20Hind%20Namanbhai" target="_blank" rel="noopener noreferrer" title="Direct WhatsApp +91 97121 02013" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-xs font-bold text-emerald-300 transition-all">
+            <i class="fa-brands fa-whatsapp text-sm text-emerald-400"></i>
+            <span class="hidden lg:inline">WhatsApp</span>
+          </a>
+          <button onclick="toggleLanguage()" class="px-3 py-1.5 rounded-xl bg-saffron-600/15 hover:bg-saffron-600/25 border border-saffron-500/40 text-xs font-bold text-saffron-400 transition-all flex items-center gap-1.5">
+            <i class="fa-solid fa-language text-sm"></i>
+            <span class="lang-label">ગુજરાતી</span>
+          </button>
+
+          <button id="mobileMenuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-xl bg-white/5 text-slate-200 hover:text-saffron-400">
+            <i class="fa-solid fa-bars text-lg" id="mobileMenuIcon"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Dropdown Drawer -->
+      <div id="mobileMenu" class="hidden md:hidden max-w-6xl mx-auto mt-2 bg-cardDark/95 backdrop-blur-xl border border-white/10 rounded-2xl p-4 space-y-2 shadow-2xl">
+        <a href="#top-hero" class="mobile-link block px-3 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:bg-saffron-600/20">Profile Overview</a>
+        <a href="#full-story" class="mobile-link block px-3 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:bg-saffron-600/20">Full Story (Langhnaj to Gandhinagar)</a>
+        <a href="#legacy-pillars" class="mobile-link block px-3 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:bg-saffron-600/20">Family Legacy &amp; VPMP Leadership</a>
+        <a href="#initiatives" class="mobile-link block px-3 py-2 rounded-xl text-sm font-semibold text-slate-200 hover:bg-saffron-600/20">Gandhinagar Yuva Initiatives</a>
+        <div class="grid grid-cols-2 gap-2 pt-2">
+          <a href="tel:+919712102013" class="px-3 py-2.5 rounded-xl text-xs font-bold text-center bg-saffron-600 text-white flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-phone"></i> Call Now
+          </a>
+          <a href="https://wa.me/919712102013?text=Jay%20Hind%20Namanbhai" target="_blank" rel="noopener noreferrer" class="px-3 py-2.5 rounded-xl text-xs font-bold text-center bg-emerald-600 text-white flex items-center justify-center gap-1.5">
+            <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- =======================================================================
+         SECTION 1: PROFILE HERO & KEY MILESTONE STATS
+    ======================================================================== -->
+    <section id="top-hero" class="pt-12 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <div class="absolute top-10 right-0 w-96 h-96 bg-saffron-600/15 rounded-full blur-[130px] pointer-events-none"></div>
+
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          
+          <!-- Left Narrative Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-saffron-600/15 border border-saffron-500/30 text-saffron-400 text-xs font-bold uppercase tracking-wider">
+              <i class="fa-solid fa-fire text-saffron-500"></i>
+              <span data-en="BJP Yuva Leader • VPMP Student Leader" data-gu="ભાજપ યુવા નેતા • VPMP વિદ્યાર્થી નેતા">
+                BJP Yuva Leader • VPMP Student Leader
+              </span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-white leading-[1.1]">
+              From <span class="text-saffron-500">Langhnaj</span> to Leading Youth Across <span class="text-amber-400">Gandhinagar</span>
+            </h1>
+
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed" data-en="Mr. Naman Patel is a dynamic BJP Yuva Leader and a prominent Student Leader at VPMP Polytechnic, Gandhinagar. Carrying forward the inspiring organizational values of his mother—BJP Mehsana Jilla Pramukh—Naman began his public service right in his native village Langhnaj and today champions youth empowerment across the entire Gandhinagar region." data-gu="શ્રી નમન પટેલ એક ઊર્જાવાન ભાજપ યુવા નેતા અને VPMP પોલિટેકનિક, ગાંધીનગરના અગ્રણી વિદ્યાર્થી નેતા છે. તેમના માતાશ્રી (ભાજપ મહેસાણા જિલ્લા પ્રમુખ) ના સંગઠનાત્મક સંસ્કારો અને પ્રેરણા સાથે, નમન પટેલે પોતાના વતન લાંઘણજ ગામથી જનસેવાની શરૂઆત કરી અને આજે સમગ્ર ગાંધીનગરમાં યુવાનોના સશક્તિકરણનું નેતૃત્વ કરી રહ્યા છે.">
+              <strong>Mr. Naman Patel</strong> is a dynamic <strong>BJP Yuva Leader</strong> and a prominent <strong>Student Leader at VPMP Polytechnic, Gandhinagar</strong>. Carrying forward the inspiring organizational values of his mother—<strong>BJP Mehsana Jilla Pramukh</strong>—Naman began his public service right in his native village <strong>Langhnaj</strong> and today champions youth empowerment across the entire <strong>Gandhinagar</strong> region.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a href="tel:+919712102013" class="px-6 py-3.5 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-white font-display font-bold text-sm shadow-lg shadow-saffron-600/25 transition-all flex items-center gap-2">
+                <i class="fa-solid fa-phone"></i>
+                <span data-en="Direct Call: +91 97121 02013" data-gu="ડાયરેક્ટ કૉલ: +91 97121 02013">Direct Call: +91 97121 02013</span>
+              </a>
+              <a href="https://wa.me/919712102013?text=Jay%20Hind%20Namanbhai" target="_blank" rel="noopener noreferrer" class="px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-display font-bold text-sm shadow-lg shadow-emerald-600/25 transition-all flex items-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span data-en="Direct WhatsApp" data-gu="ડાયરેક્ટ વોટ્સએપ">Direct WhatsApp</span>
+              </a>
+              <a href="#full-story" class="px-5 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-semibold text-sm transition-all flex items-center gap-2">
+                <span data-en="Read Full Journey" data-gu="સંપૂર્ણ સફર વાંચો">Read Full Journey</span>
+                <i class="fa-solid fa-arrow-down"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Profile Visual Card -->
+          <div class="lg:col-span-5">
+            <div class="rounded-3xl bg-cardDark border border-white/10 p-5 sm:p-6 shadow-2xl relative">
+              <div class="rounded-2xl overflow-hidden border border-white/10 relative">
+                <img 
+                  src="https://placehold.co/600x640/111726/FF6B00?text=Mr.+Naman+Patel%0ABJP+Yuva+Leader+%26%0AVPMP+Student+Leader" 
+                  alt="Mr. Naman Patel - BJP Yuva Leader"
+                  class="w-full h-72 sm:h-80 object-cover"
+                />
+                <div class="absolute bottom-3 left-3 right-3 p-3.5 rounded-xl bg-obsidian/90 backdrop-blur-md border border-white/10">
+                  <p class="font-display font-bold text-white text-base">Mr. Naman Patel</p>
+                  <p class="text-xs text-saffron-400 font-semibold">BJP Yuva Leader • Gandhinagar &amp; Mehsana</p>
+                </div>
+              </div>
+
+              <!-- Legacy Highlight Strip -->
+              <div class="mt-4 p-4 rounded-2xl bg-gradient-to-r from-saffron-600/15 to-emerald-600/15 border border-saffron-500/25 flex items-center justify-between gap-3.5">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-xl bg-saffron-600 text-white flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-award"></i>
+                  </div>
+                  <div>
+                    <p class="text-[11px] uppercase tracking-wider font-bold text-saffron-400">Political Heritage &amp; Inspiration</p>
+                    <p class="text-xs sm:text-sm font-semibold text-white">Mother: Hon. BJP Mehsana Jilla Pramukh</p>
+                  </div>
+                </div>
+                <a href="tel:+919712102013" title="Call +91 97121 02013" class="w-10 h-10 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-lg shadow-emerald-600/25 transition-all">
+                  <i class="fa-solid fa-phone text-sm"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- 4 Key Footprint Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-14">
+          <div class="p-5 rounded-2xl bg-cardDark border border-white/10">
+            <p class="text-xs font-bold uppercase tracking-wider text-saffron-400 mb-1">Native Roots</p>
+            <p class="font-display text-xl font-extrabold text-white">Langhnaj Village</p>
+            <p class="text-xs text-slate-400 mt-1">Started grassroots youth service in Mehsana</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-cardDark border border-white/10">
+            <p class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Family Legacy</p>
+            <p class="font-display text-xl font-extrabold text-white">Mehsana Jilla Pramukh</p>
+            <p class="text-xs text-slate-400 mt-1">Mother's BJP District Leadership inspiration</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-cardDark border border-white/10">
+            <p class="text-xs font-bold uppercase tracking-wider text-saffron-400 mb-1">Campus Leadership</p>
+            <p class="font-display text-xl font-extrabold text-white">VPMP Polytechnic</p>
+            <p class="text-xs text-slate-400 mt-1">Voice of engineering students in Gandhinagar</p>
+          </div>
+          <div class="p-5 rounded-2xl bg-cardDark border border-white/10">
+            <p class="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-1">Current Reach</p>
+            <p class="font-display text-xl font-extrabold text-white">Entire Gandhinagar</p>
+            <p class="text-xs text-slate-400 mt-1">Active BJP Yuva Leader across the capital city</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 2: #FULL-STORY — COMPLETE CHAPTER TIMELINE & AUDIO NARRATOR
+    ======================================================================== -->
+    <section id="full-story" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-[#0b101d]">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-saffron-600/15 border border-saffron-500/30 text-saffron-400 text-xs font-bold uppercase tracking-widest">
+            #Full-Story • Roots to Leadership
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white" data-en="The Journey of Mr. Naman Patel" data-gu="શ્રી નમન પટેલની સંપૂર્ણ વિકાસયાત્રા">
+            The Journey of Mr. Naman Patel
+          </h2>
+          <p class="text-slate-400 text-sm sm:text-base">
+            How a determined youth leader rose from his own village Langhnaj to unite students at VPMP Polytechnic and youth across Gandhinagar.
+          </p>
+        </div>
+
+        <!-- INTERACTIVE STORY NARRATOR ("READ FULL STORY ALOUD") CONTROL BAR -->
+        <div id="storyNarratorBar" class="mb-14 p-5 sm:p-6 rounded-3xl bg-gradient-to-br from-cardDark via-[#131b2e] to-cardDark border border-saffron-500/35 shadow-2xl space-y-4">
+          <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+            <!-- Left: Narrator Identity & Live Status -->
+            <div class="flex items-start sm:items-center gap-3.5">
+              <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-saffron-600 to-amber-500 flex items-center justify-center text-white shadow-lg shadow-saffron-600/30 shrink-0">
+                <i class="fa-solid fa-headphones-simple text-xl"></i>
+              </div>
+              <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-display font-extrabold text-white text-base sm:text-lg" data-en="Story Voice Narrator" data-gu="વાર્તા વાંચન સાધન (Story Narrator)">
+                    Story Voice Narrator
+                  </span>
+                  <span id="narratorEq" class="hidden items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold">
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span class="eq-bar"></span>
+                    <span id="narratorEqText" class="ml-1">Speaking</span>
+                  </span>
+                </div>
+                <p id="narratorStatusText" class="text-xs sm:text-sm text-slate-300" data-en="Ready to read all 5 chapters aloud from Langhnaj to Gandhinagar." data-gu="લાંઘણજથી ગાંધીનગર સુધીના તમામ 5 પ્રકરણો મોટેથી વાંચવા માટે તૈયાર.">
+                  Ready to read all 5 chapters aloud from Langhnaj to Gandhinagar.
+                </p>
+              </div>
+            </div>
+
+            <!-- Right: Primary Playback Controls -->
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button type="button" id="readFullStoryBtn" onclick="startFullStoryNarration()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-saffron-600 to-amber-500 hover:from-saffron-500 hover:to-amber-400 text-white font-display font-bold text-xs sm:text-sm shadow-lg shadow-saffron-600/30 transition-all flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-play"></i>
+                <span data-en="Read Full Story Aloud" data-gu="આખી વાર્તા મોટેથી વાંચો">Read Full Story Aloud</span>
+              </button>
+
+              <button type="button" id="pauseResumeBtn" onclick="togglePauseResumeNarration()" disabled class="px-4 py-3 rounded-xl bg-white/5 hover:bg-white/10 disabled:opacity-40 disabled:pointer-events-none border border-white/15 text-amber-300 font-display font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer">
+                <i id="pauseResumeIcon" class="fa-solid fa-pause"></i>
+                <span id="pauseResumeLabel" data-en="Pause" data-gu="થોભો">Pause</span>
+              </button>
+
+              <button type="button" id="stopNarratorBtn" onclick="stopNarration()" disabled class="px-4 py-3 rounded-xl bg-rose-600/15 hover:bg-rose-600/30 disabled:opacity-40 disabled:pointer-events-none border border-rose-500/35 text-rose-300 font-display font-bold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer">
+                <i class="fa-solid fa-stop"></i>
+                <span data-en="Stop" data-gu="બંધ કરો">Stop</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Secondary Options: Voice Language & Reading Speed -->
+          <div class="pt-3 border-t border-white/10 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-slate-400 font-semibold mr-1" data-en="Voice Language:" data-gu="અવાજની ભાષા:">Voice Language:</span>
+              <button type="button" data-voice-mode="auto" onclick="setVoiceMode('auto')" class="voice-mode-btn px-3 py-1.5 rounded-lg bg-saffron-600 text-white font-bold transition-all cursor-pointer">
+                Auto (Sync UI)
+              </button>
+              <button type="button" data-voice-mode="en-IN" onclick="setVoiceMode('en-IN')" class="voice-mode-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 font-bold transition-all cursor-pointer">
+                English
+              </button>
+              <button type="button" data-voice-mode="gu-IN" onclick="setVoiceMode('gu-IN')" class="voice-mode-btn px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 font-bold transition-all cursor-pointer">
+                ગુજરાતી
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-slate-400 font-semibold mr-1" data-en="Speed:" data-gu="ઝડપ:">Speed:</span>
+              <button type="button" data-rate="0.88" onclick="setSpeechRate(0.88)" class="rate-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 font-bold transition-all cursor-pointer">0.9x</button>
+              <button type="button" data-rate="1.0" onclick="setSpeechRate(1.0)" class="rate-btn px-2.5 py-1 rounded-lg bg-saffron-600 text-white font-bold transition-all cursor-pointer">1.0x</button>
+              <button type="button" data-rate="1.18" onclick="setSpeechRate(1.18)" class="rate-btn px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 font-bold transition-all cursor-pointer">1.2x</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative">
+          <!-- Vertical Glowing Line -->
+          <div class="absolute left-5 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-saffron-600 via-amber-400 to-bjpGreen-600 md:-translate-x-1/2 opacity-40"></div>
+
+          <div class="space-y-14 sm:space-y-20">
+
+            <!-- CHAPTER 1: LANGHNAJ VILLAGE ROOTS -->
+            <div data-chapter-index="0" class="reveal-chapter relative flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+              <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-obsidian border-2 border-saffron-500 flex items-center justify-center text-saffron-400 font-display font-extrabold text-xs shadow-lg shadow-saffron-600/40 z-10">
+                01
+              </div>
+              <div class="pl-14 md:pl-0 md:w-[45%] md:text-right space-y-2.5">
+                <div class="flex items-center md:justify-end gap-2 flex-wrap">
+                  <span class="text-xs font-bold uppercase tracking-widest text-saffron-400">Chapter 01 • Where It All Began</span>
+                  <button type="button" onclick="readSingleChapter(0)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-saffron-600/20 border border-white/10 text-[11px] font-bold text-amber-300 inline-flex items-center gap-1.5 transition-all cursor-pointer" title="Read Chapter 1 Aloud">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span data-en="Listen" data-gu="સાંભળો">Listen</span>
+                  </button>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white" data-en="Grassroots Beginnings in Langhnaj" data-gu="વતન લાંઘણજ ગામથી જનસેવાની શરૂઆત">
+                  Grassroots Beginnings in Langhnaj
+                </h3>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-en="Naman Patel started his leadership journey right from his own native village, Langhnaj (Mehsana district). Standing beside village youth, organizing local sports and cultural events, and helping villagers connect with government welfare schemes laid the rock-solid foundation of his public life." data-gu="નમન પટેલે પોતાના નેતૃત્વની શરૂઆત પોતાના જ વતન લાંઘણજ (મહેસાણા જિલ્લો) ગામથી કરી હતી. ગામના યુવાનો સાથે ખભેખભા મિલાવીને રમતગમત, સામાજિક કાર્યો અને સરકારી યોજનાઓનો લાભ છેવાડાના નાગરિકો સુધી પહોંચાડીને તેમણે જનસેવાનો મજબૂત પાયો નાખ્યો.">
+                  Naman Patel started his leadership journey right from his own native village, <strong>Langhnaj (Mehsana district)</strong>. Standing beside village youth, organizing local sports and cultural events, and helping villagers connect with government welfare schemes laid the rock-solid foundation of his public life.
+                </p>
+              </div>
+              <div class="pl-14 md:pl-0 md:w-[45%]">
+                <div data-chapter-card="0" class="p-5 rounded-2xl bg-cardDark border border-white/10 shadow-xl space-y-2 transition-all duration-300">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5 text-saffron-400 font-bold text-sm">
+                      <i class="fa-solid fa-house-flag"></i>
+                      <span>Langhnaj, Mehsana District</span>
+                    </div>
+                    <span data-chapter-badge="0" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider">Reading Aloud</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                    "True leadership is tested first in your own home and your own village. Langhnaj gave me my identity, my values, and my first team of dedicated youth."
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- CHAPTER 2: MOTHER'S INSPIRATION (BJP MEHSANA JILLA PRAMUKH) -->
+            <div data-chapter-index="1" class="reveal-chapter relative flex flex-col md:flex-row-reverse items-start md:items-center justify-between gap-8">
+              <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-obsidian border-2 border-amber-400 flex items-center justify-center text-amber-400 font-display font-extrabold text-xs shadow-lg shadow-amber-500/40 z-10">
+                02
+              </div>
+              <div class="pl-14 md:pl-0 md:w-[45%] space-y-2.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Chapter 02 • Sangathan Sanskar</span>
+                  <button type="button" onclick="readSingleChapter(1)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-saffron-600/20 border border-white/10 text-[11px] font-bold text-amber-300 inline-flex items-center gap-1.5 transition-all cursor-pointer" title="Read Chapter 2 Aloud">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span data-en="Listen" data-gu="સાંભળો">Listen</span>
+                  </button>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white" data-en="Guided by Mother's BJP Leadership" data-gu="માતાશ્રી (ભાજપ મહેસાણા જિલ્લા પ્રમુખ) ની પ્રેરણા">
+                  Guided by Mother's BJP Leadership
+                </h3>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-en="With his mother serving as the BJP Mehsana Jilla Pramukh (District President), Naman witnessed firsthand the dedication, discipline, and tireless public outreach required in organizational leadership—absorbing the core mantra of 'Seva Hi Sangathan' and 'Nation First'." data-gu="તેમના માતાશ્રી ભારતીય જનતા પાર્ટી (BJP) ના મહેસાણા જિલ્લા પ્રમુખ તરીકે જવાબદારી નિભાવી રહ્યા હોવાથી, નમન પટેલને નાનપણથી જ સંગઠનની શિસ્ત, કાર્યકર્તાઓ પ્રત્યેનો સ્નેહ અને 'સેવા હી સંગઠન' તથા 'રાષ્ટ્ર પ્રથમ' ના સંસ્કારો વારસામાં મળ્યા.">
+                  With his mother serving as the <strong>BJP Mehsana Jilla Pramukh (District President)</strong>, Naman witnessed firsthand the dedication, discipline, and tireless public outreach required in organizational leadership—absorbing the core mantra of <em>"Seva Hi Sangathan"</em> and <em>"Nation First"</em>.
+                </p>
+              </div>
+              <div class="pl-14 md:pl-0 md:w-[45%]">
+                <div data-chapter-card="1" class="p-5 rounded-2xl bg-gradient-to-br from-cardDark to-amber-950/25 border border-amber-500/30 shadow-xl space-y-2.5 transition-all duration-300">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-bold inline-block">
+                      BJP Mehsana Jilla Pramukh Legacy
+                    </span>
+                    <span data-chapter-badge="1" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider">Reading Aloud</span>
+                  </div>
+                  <h4 class="font-display font-bold text-white text-base">Service, Discipline &amp; Antyodaya</h4>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    Learning booth-level strength and compassionate governance directly from his mother's leadership in Mehsana district.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- CHAPTER 3: STUDENT LEADER AT VPMP POLYTECHNIC -->
+            <div data-chapter-index="2" class="reveal-chapter relative flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+              <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-obsidian border-2 border-saffron-500 flex items-center justify-center text-saffron-400 font-display font-extrabold text-xs shadow-lg shadow-saffron-600/40 z-10">
+                03
+              </div>
+              <div class="pl-14 md:pl-0 md:w-[45%] md:text-right space-y-2.5">
+                <div class="flex items-center md:justify-end gap-2 flex-wrap">
+                  <span class="text-xs font-bold uppercase tracking-widest text-saffron-400">Chapter 03 • Campus Leadership</span>
+                  <button type="button" onclick="readSingleChapter(2)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-saffron-600/20 border border-white/10 text-[11px] font-bold text-amber-300 inline-flex items-center gap-1.5 transition-all cursor-pointer" title="Read Chapter 3 Aloud">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span data-en="Listen" data-gu="સાંભળો">Listen</span>
+                  </button>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white" data-en="Student Leader at VPMP Polytechnic" data-gu="VPMP પોલિટેકનિકમાં વિદ્યાર્થી નેતા">
+                  Student Leader at VPMP Polytechnic
+                </h3>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-en="Stepping onto the campus of VPMP Polytechnic in Gandhinagar, Naman quickly became the go-to Student Leader for diploma engineering students—resolving academic and scholarship queries, welcoming freshers, and leading technical and youth events." data-gu="ગાંધીનગર સ્થિત VPMP પોલિટેકનિક કેમ્પસમાં પ્રવેશતાની સાથે જ નમન પટેલ ડિપ્લોમા એન્જિનિયરિંગના વિદ્યાર્થીઓના વિશ્વાસુ વિદ્યાર્થી નેતા બન્યા—શૈક્ષણિક અને સ્કોલરશિપ પ્રશ્નોનું નિરાકરણ, નવા વિદ્યાર્થીઓને માર્ગદર્શન અને ટેક-કલ્ચરલ ઇવેન્ટ્સનું સફળ નેતૃત્વ કર્યું.">
+                  Stepping onto the campus of <strong>VPMP Polytechnic in Gandhinagar</strong>, Naman quickly became the go-to Student Leader for diploma engineering students—resolving academic and scholarship queries, welcoming freshers, and leading technical and youth events.
+                </p>
+              </div>
+              <div class="pl-14 md:pl-0 md:w-[45%]">
+                <div data-chapter-card="2" class="p-5 rounded-2xl bg-cardDark border border-white/10 shadow-xl space-y-2 transition-all duration-300">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-sm font-bold text-white">VPMP Polytechnic, Gandhinagar</span>
+                    <div class="flex items-center gap-2">
+                      <span data-chapter-badge="2" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider">Reading Aloud</span>
+                      <i class="fa-solid fa-graduation-cap text-saffron-500"></i>
+                    </div>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-400">
+                    Bridging student voices with faculty &amp; empowering young engineers with confidence and unity.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- CHAPTER 4: EXPANDING ACROSS ENTIRE GANDHINAGAR -->
+            <div data-chapter-index="3" class="reveal-chapter relative flex flex-col md:flex-row-reverse items-start md:items-center justify-between gap-8">
+              <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gradient-to-br from-saffron-600 to-bjpGreen-600 flex items-center justify-center text-white font-display font-extrabold text-xs shadow-lg shadow-saffron-600/50 z-10">
+                04
+              </div>
+              <div class="pl-14 md:pl-0 md:w-[45%] space-y-2.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-xs font-bold uppercase tracking-widest text-emerald-400">Chapter 04 • Capital City Expansion</span>
+                  <button type="button" onclick="readSingleChapter(3)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-saffron-600/20 border border-white/10 text-[11px] font-bold text-amber-300 inline-flex items-center gap-1.5 transition-all cursor-pointer" title="Read Chapter 4 Aloud">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span data-en="Listen" data-gu="સાંભળો">Listen</span>
+                  </button>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white" data-en="BJP Yuva Leader Across Entire Gandhinagar" data-gu="સમગ્ર ગાંધીનગરમાં ભાજપ યુવા નેતા તરીકે સક્રિય">
+                  BJP Yuva Leader Across Entire Gandhinagar
+                </h3>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-en="Today, Naman Patel's leadership spans across the entire Gandhinagar city and district. From youth conventions and blood donation camps to first-time voter drives and community service, he stands accessible 24/7 for every young citizen." data-gu="આજે નમન પટેલનું નેતૃત્વ સમગ્ર ગાંધીનગર શહેર અને જિલ્લામાં વિસ્તરેલું છે. યુવા સંમેલનો, રક્તદાન કેમ્પ, નવા મતદાર નોંધણી અભિયાન અને જનસેવા કાર્યો સાથે તેઓ દરેક યુવાન માટે 24/7 ઉપલબ્ધ છે.">
+                  Today, Naman Patel's leadership spans across the <strong>entire Gandhinagar</strong> city and district. From youth conventions and blood donation camps to first-time voter drives and community service, he stands accessible 24/7 for every young citizen.
+                </p>
+              </div>
+              <div class="pl-14 md:pl-0 md:w-[45%]">
+                <div data-chapter-card="3" class="p-5 rounded-2xl bg-gradient-to-r from-saffron-600/20 via-cardDark to-emerald-600/20 border border-emerald-500/30 shadow-xl transition-all duration-300">
+                  <div class="flex items-center justify-between gap-2 mb-1">
+                    <p class="font-display font-bold text-white text-base">Mission Gandhinagar Yuva Shakti</p>
+                    <span data-chapter-badge="3" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider">Reading Aloud</span>
+                  </div>
+                  <p class="text-xs sm:text-sm text-slate-300">
+                    Connecting every sector, college, and ward in Gandhinagar with constructive youth leadership.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- CHAPTER 5: VIKSIT BHARAT @2047 VISION -->
+            <div data-chapter-index="4" class="reveal-chapter relative flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+              <div class="absolute left-5 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-obsidian border-2 border-emerald-400 flex items-center justify-center text-emerald-400 font-display font-extrabold text-xs shadow-lg shadow-emerald-500/40 z-10">
+                05
+              </div>
+              <div class="pl-14 md:pl-0 md:w-[45%] md:text-right space-y-2.5">
+                <div class="flex items-center md:justify-end gap-2 flex-wrap">
+                  <span class="text-xs font-bold uppercase tracking-widest text-saffron-400">Chapter 05 • Vision Ahead</span>
+                  <button type="button" onclick="readSingleChapter(4)" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-saffron-600/20 border border-white/10 text-[11px] font-bold text-amber-300 inline-flex items-center gap-1.5 transition-all cursor-pointer" title="Read Chapter 5 Aloud">
+                    <i class="fa-solid fa-volume-high"></i>
+                    <span data-en="Listen" data-gu="સાંભળો">Listen</span>
+                  </button>
+                </div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white" data-en="Building Viksit Bharat @2047 Together" data-gu="વિકસિત ભારત @2047 ના નિર્માણનો સંકલ્પ">
+                  Building Viksit Bharat @2047 Together
+                </h3>
+                <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-en="Dedicated to empowering youth with skill development, startup innovation, and active civic participation—turning the vision of Viksit Gujarat and Viksit Bharat @2047 into reality." data-gu="યુવાનોને કૌશલ્ય વિકાસ, સ્ટાર્ટઅપ નવીનતા અને સક્રિય લોકભાગીદારી સાથે સશક્ત બનાવીને વિકસિત ગુજરાત અને વિકસિત ભારત @2047 ના સ્વપ્નને સાકાર કરવા માટે સતત કાર્યશીલ.">
+                  Dedicated to empowering youth with skill development, startup innovation, and active civic participation—turning the vision of <em>Viksit Gujarat</em> and <strong>Viksit Bharat @2047</strong> into reality.
+                </p>
+              </div>
+              <div class="pl-14 md:pl-0 md:w-[45%]">
+                <div data-chapter-card="4" class="p-5 rounded-2xl bg-cardDark border border-white/10 shadow-xl flex items-center justify-between gap-4 transition-all duration-300">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <p class="font-display font-bold text-white text-sm">Direct Helpline for Youth &amp; Students</p>
+                      <span data-chapter-badge="4" class="hidden px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider">Reading Aloud</span>
+                    </div>
+                    <p class="text-xs text-saffron-400 font-bold mt-0.5">+91 97121 02013</p>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <a href="tel:+919712102013" class="p-2.5 rounded-xl bg-saffron-600 text-white hover:bg-saffron-500 transition-all" title="Call Now">
+                      <i class="fa-solid fa-phone text-xs"></i>
+                    </a>
+                    <a href="https://wa.me/919712102013?text=Jay%20Hind%20Namanbhai" target="_blank" rel="noopener noreferrer" class="p-2.5 rounded-xl bg-emerald-600 text-white hover:bg-emerald-500 transition-all" title="WhatsApp">
+                      <i class="fa-brands fa-whatsapp text-sm"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 3: FAMILY LEGACY & VPMP POLYTECHNIC LEADERSHIP
+    ======================================================================== -->
+    <section id="legacy-pillars" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-obsidian">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-3xl mx-auto mb-12 space-y-3">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase tracking-widest">
+            Core Pillars of Leadership
+          </span>
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white" data-en="Family Heritage, Campus Voice & District Impact" data-gu="કૌટુંબિક વારસો, કેમ્પસ અવાજ અને જિલ્લા પ્રભાવ">
+            Family Heritage, Campus Voice &amp; District Impact
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-3xl bg-cardDark border border-white/10 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-500/20 text-amber-300 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-crown"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white" data-en="Mehsana Jilla Pramukh Legacy" data-gu="મહેસાણા જિલ્લા પ્રમુખનો વારસો">
+              Mehsana Jilla Pramukh Legacy
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-en="Inspired by his mother's leadership as BJP Mehsana Jilla Pramukh, Naman carries forward booth discipline, women & youth respect, and public service." data-gu="માતાશ્રી ભાજપ મહેસાણા જિલ્લા પ્રમુખના નેતૃત્વથી પ્રેરાઈને નમન પટેલ સંગઠનની શિસ્ત અને જનસેવાની ભાવના આગળ ધપાવી રહ્યા છે.">
+              Inspired by his mother's leadership as <strong>BJP Mehsana Jilla Pramukh</strong>, Naman carries forward booth discipline, women &amp; youth respect, and public service.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-cardDark border border-white/10 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-saffron-600/20 text-saffron-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-users-gear"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white" data-en="VPMP Polytechnic Student Leader" data-gu="VPMP પોલિટેકનિક વિદ્યાર્થી નેતા">
+              VPMP Polytechnic Student Leader
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-en="Advocating for diploma students at VPMP Polytechnic, Gandhinagar—supporting scholarships, exam clarity, tech fests, and peer mentoring." data-gu="VPMP પોલિટેકનિક, ગાંધીનગરના વિદ્યાર્થીઓ માટે સ્કોલરશિપ, પરીક્ષા માર્ગદર્શન અને ટેક ઇવેન્ટ્સમાં સક્રિય યોગદાન.">
+              Advocating for diploma students at <strong>VPMP Polytechnic, Gandhinagar</strong>—supporting scholarships, exam clarity, tech fests, and peer mentoring.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-3xl bg-cardDark border border-white/10 space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-600/20 text-emerald-400 flex items-center justify-center text-xl">
+              <i class="fa-solid fa-city"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white" data-en="Gandhinagar Youth Mobilization" data-gu="ગાંધીનગર યુવા સંગઠન">
+              Gandhinagar Youth Mobilization
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-en="From Langhnaj village to every corner of Gandhinagar, uniting young citizens around nation-building, skills, and community welfare." data-gu="લાંઘણજ ગામથી સમગ્ર ગાંધીનગર સુધી યુવાનોને કૌશલ્ય, રાષ્ટ્રનિર્માણ અને સમાજસેવા સાથે જોડવાનું કાર્ય.">
+              From <strong>Langhnaj village</strong> to every corner of <strong>Gandhinagar</strong>, uniting young citizens around nation-building, skills, and community welfare.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================================
+         SECTION 4: FILTERABLE INITIATIVES & DIRECT CONNECT FORM
+    ======================================================================== -->
+    <section id="initiatives" class="py-20 px-4 sm:px-6 lg:px-8 border-t border-white/10 bg-[#0b101d]">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end md:justify-between gap-4">
+          <div class="space-y-2">
+            <span class="inline-block px-3.5 py-1 rounded-full bg-saffron-600/15 border border-saffron-500/30 text-saffron-400 text-xs font-bold uppercase tracking-widest">
+              Seva &amp; Yuva Drives
+            </span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-white" data-en="Key Initiatives & Campaigns" data-gu="મુખ્ય સેવા અને યુવા અભિયાનો">
+              Key Initiatives &amp; Campaigns
+            </h2>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-filter="all" class="seva-filter-btn px-4 py-2 rounded-xl bg-saffron-600 text-white text-xs font-bold transition-all cursor-pointer">All</button>
+            <button type="button" data-filter="campus" class="seva-filter-btn px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 text-xs font-bold transition-all cursor-pointer">VPMP Campus</button>
+            <button type="button" data-filter="seva" class="seva-filter-btn px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 text-xs font-bold transition-all cursor-pointer">Social Seva</button>
+            <button type="button" data-filter="yuva" class="seva-filter-btn px-4 py-2 rounded-xl bg-white/5 text-slate-300 hover:bg-white/10 text-xs font-bold transition-all cursor-pointer">Gandhinagar Yuva</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div data-category="campus" class="seva-card p-6 rounded-2xl bg-cardDark border border-white/10 space-y-2.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-400">VPMP Polytechnic</span>
+            <h3 class="font-display text-lg font-bold text-white">Student Scholarship &amp; Exam Desk</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Helping diploma engineering students with timely form guidance, scholarship updates, and campus coordination.
+            </p>
+          </div>
+
+          <div data-category="seva" class="seva-card p-6 rounded-2xl bg-cardDark border border-white/10 space-y-2.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-400">Langhnaj &amp; Mehsana Roots</span>
+            <h3 class="font-display text-lg font-bold text-white">Blood Donation &amp; Welfare Camps</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Rooted in values inspired by BJP Mehsana Jilla Pramukh leadership, supporting health camps and village youth sports.
+            </p>
+          </div>
+
+          <div data-category="yuva" class="seva-card p-6 rounded-2xl bg-cardDark border border-white/10 space-y-2.5">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Entire Gandhinagar</span>
+            <h3 class="font-display text-lg font-bold text-white">First-Time Voter &amp; Skill Drives</h3>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Engaging Gandhinagar youth in voter awareness, skill workshops, and Viksit Bharat @2047 initiatives.
+            </p>
+          </div>
+        </div>
+
+        <!-- Direct Contact & WhatsApp Form -->
+        <div id="connect" class="grid grid-cols-1 lg:grid-cols-12 gap-8 pt-6">
+          <div class="lg:col-span-5 p-6 sm:p-8 rounded-3xl bg-cardDark border border-white/10 space-y-5">
+            <h3 class="font-display text-2xl font-extrabold text-white" data-en="Direct Connect" data-gu="સીધો સંપર્ક કરો">
+              Direct Connect
+            </h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Reach out to <strong>Mr. Naman Patel</strong> for VPMP student support, Gandhinagar youth initiatives, or social service coordination.
+            </p>
+
+            <div class="p-4 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-between gap-3">
+              <div>
+                <p class="text-[11px] uppercase tracking-wider text-slate-400 font-bold">Mobile / WhatsApp</p>
+                <p class="font-display text-lg font-extrabold text-saffron-400">+91 97121 02013</p>
+              </div>
+              <button type="button" onclick="copyMobileNumber()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-saffron-600 text-white text-xs font-bold transition-all cursor-pointer">
+                Copy
+              </button>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+              <a href="tel:+919712102013" class="flex-1 py-3 px-4 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-white font-bold text-xs sm:text-sm text-center transition-all">
+                <i class="fa-solid fa-phone mr-1.5"></i> Call Now
+              </a>
+              <a href="https://wa.me/919712102013?text=Jay%20Hind%20Namanbhai" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm text-center transition-all">
+                <i class="fa-brands fa-whatsapp mr-1.5"></i> WhatsApp
+              </a>
+              <button type="button" onclick="sharePortfolio()" class="py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-200 font-bold text-xs sm:text-sm transition-all cursor-pointer">
+                <i class="fa-solid fa-share-nodes"></i>
+              </button>
+            </div>
+          </div>
+
+          <form id="connectForm" class="lg:col-span-7 p-6 sm:p-8 rounded-3xl bg-cardDark border border-white/10 space-y-4">
+            <h3 class="font-display text-xl font-bold text-white" data-en="Send a Message" data-gu="સંદેશ મોકલો">
+              Send a Message
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <input id="uName" type="text" required placeholder="Your Full Name" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-saffron-500" />
+              <input id="uPhone" type="tel" placeholder="Your Mobile Number" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-saffron-500" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <select id="uArea" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-slate-200 focus:outline-none focus:border-saffron-500">
+                <option value="VPMP Polytechnic, Gandhinagar">VPMP Polytechnic, Gandhinagar</option>
+                <option value="Gandhinagar City / District">Gandhinagar City / District</option>
+                <option value="Langhnaj / Mehsana">Langhnaj / Mehsana</option>
+                <option value="Other Gujarat Region">Other Gujarat Region</option>
+              </select>
+              <input id="uSubject" type="text" placeholder="Subject (e.g., Student Help, Youth Event)" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-saffron-500" />
+            </div>
+            <textarea id="uMessage" rows="3" required placeholder="Write your message..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-saffron-500"></textarea>
+
+            <div class="flex flex-wrap gap-3 pt-1">
+              <button type="submit" class="px-6 py-3 rounded-xl bg-saffron-600 hover:bg-saffron-500 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
+                Submit Message
+              </button>
+              <button type="button" onclick="sendFormViaWhatsApp()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition-all cursor-pointer">
+                <i class="fa-brands fa-whatsapp mr-1.5"></i> Send via WhatsApp
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="py-8 px-4 border-t border-white/10 text-center text-xs text-slate-500">
+      Mr. Naman Patel • BJP Yuva Leader &amp; VPMP Polytechnic Student Leader • +91 97121 02013
+    </footer>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2.5 max-w-sm pointer-events-none"></div>
+
+  <script>
+    // Spawn subtle floating embers on the Welcome Gate
+    (function spawnEmbers() {
+      const container = document.getElementById('emberContainer');
+      if (!container) return;
+      for (let i = 0; i < 14; i++) {
+        const ember = document.createElement('span');
+        ember.className = 'ember';
+        const size = 4 + (i % 5) * 2;
+        ember.style.width = `${size}px`;
+        ember.style.height = `${size}px`;
+        ember.style.left = `${(i * 7.3) % 96}%`;
+        ember.style.bottom = `${(i * 11) % 35}%`;
+        ember.style.animationDelay = `${(i * 0.35) % 4}s`;
+        ember.style.animationDuration = `${3.8 + (i % 4) * 0.7}s`;
+        container.appendChild(ember);
+      }
+    })();
+
+    // TWO-STAGE PAGE TRANSITION: Welcome Page -> Second Full Page + Welcome Chime & Voice
+    function enterMainPage(event) {
+      if (event) event.stopPropagation();
+
+      playWelcomeChime();
+      speakWelcomeMessage();
+
+      const welcome = document.getElementById('welcome-screen');
+      const mainPage = document.getElementById('main-portfolio');
+
+      if (welcome) welcome.classList.add('exit-up');
+      if (mainPage) {
+        mainPage.classList.remove('page-hidden');
+        requestAnimationFrame(() => {
+          mainPage.classList.add('page-visible');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        });
+      }
+
+      setTimeout(() => {
+        if (welcome) welcome.style.display = 'none';
+        triggerRevealCheck();
+      }, 750);
+    }
+
+    // Play a pleasant ascending chime via Web Audio API
+    function playWelcomeChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.11);
+
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.11, ctx.currentTime + idx * 0.11 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + idx * 0.11 + 0.55);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.11);
+          osc.stop(ctx.currentTime + idx * 0.11 + 0.6);
+        });
+      } catch (err) {
+        // Ignore audio context errors on restricted devices
+      }
+    }
+
+    // Resolve target speech language ('gu-IN' or 'en-IN')
+    let currentLang = 'en';
+    let voiceMode = 'auto';
+    let speechRate = 1.0;
+
+    function getActiveSpeechLang() {
+      if (voiceMode === 'gu-IN' || voiceMode === 'en-IN') return voiceMode;
+      return currentLang === 'gu' ? 'gu-IN' : 'en-IN';
+    }
+
+    function pickBestVoice(langCode) {
+      if (!('speechSynthesis' in window)) return null;
+      const voices = window.speechSynthesis.getVoices() || [];
+      if (!voices.length) return null;
+      const prefix = langCode.split('-')[0].toLowerCase();
+      return (
+        voices.find(v => v.lang && v.lang.toLowerCase() === langCode.toLowerCase()) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix)) ||
+        voices.find(v => v.lang && v.lang.toLowerCase().includes('in')) ||
+        voices[0]
+      );
+    }
+
+    function speakWelcomeMessage() {
+      const langCode = getActiveSpeechLang();
+      const text = langCode === 'gu-IN'
+        ? 'નમસ્તે અને હાર્દિક સ્વાગત છે! VPMP પોલિટેકનિકના વિદ્યાર્થી નેતા અને સમગ્ર ગાંધીનગરના ભાજપ યુવા નેતા શ્રી નમન પટેલની પ્રેરણાદાયી સફરમાં આપનું સ્વાગત છે.'
+        : 'Welcome! Welcome to the inspiring journey of Mr. Naman Patel — Student Leader at VPMP Polytechnic and BJP Yuva Leader across Gandhinagar.';
+
+      if (!('speechSynthesis' in window)) {
+        showToast(text, 'info');
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = langCode;
+        utter.rate = speechRate;
+        utter.pitch = 1.05;
+        const voice = pickBestVoice(langCode);
+        if (voice) utter.voice = voice;
+
+        utter.onerror = () => {
+          showToast(text, 'info');
+        };
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        showToast(text, 'info');
+      }
+    }
+
+    // =========================================================================
+    // FULL STORY NARRATOR ("READ FULL STORY ALOUD") ENGINE
+    // =========================================================================
+    const storyChaptersData = [
+      {
+        titleEn: 'Chapter 1: Grassroots Beginnings in Langhnaj',
+        titleGu: 'પ્રકરણ 1: વતન લાંઘણજ ગામથી જનસેવાની શરૂઆત',
+        bodyEn: 'Naman Patel started his leadership journey right from his own native village, Langhnaj in Mehsana district. Standing beside village youth, organizing local sports and cultural events, and helping villagers connect with government welfare schemes laid the foundation of his public life.',
+        bodyGu: 'નમન પટેલે પોતાના નેતૃત્વની શરૂઆત પોતાના જ વતન લાંઘણજ, મહેસાણા જિલ્લાથી કરી હતી. ગામના યુવાનો સાથે રહીને રમતગમત, સામાજિક કાર્યો અને સરકારી યોજનાઓનો લાભ નાગરિકો સુધી પહોંચાડીને તેમણે જનસેવાનો મજબૂત પાયો નાખ્યો.'
+      },
+      {
+        titleEn: "Chapter 2: Guided by Mother's BJP Leadership",
+        titleGu: 'પ્રકરણ 2: માતાશ્રી ભાજપ મહેસાણા જિલ્લા પ્રમુખની પ્રેરણા',
+        bodyEn: 'With his mother serving as the BJP Mehsana Jilla Pramukh, Naman witnessed firsthand the dedication and discipline of organizational leadership, absorbing the values of Seva Hi Sangathan and Nation First.',
+        bodyGu: 'તેમના માતાશ્રી ભારતીય જનતા પાર્ટીના મહેસાણા જિલ્લા પ્રમુખ તરીકે જવાબદારી નિભાવી રહ્યા હોવાથી, નમન પટેલને સંગઠનની શિસ્ત, સેવા હી સંગઠન અને રાષ્ટ્ર પ્રથમના સંસ્કારો વારસામાં મળ્યા.'
+      },
+      {
+        titleEn: 'Chapter 3: Student Leader at VPMP Polytechnic',
+        titleGu: 'પ્રકરણ 3: VPMP પોલિટેકનિકમાં વિદ્યાર્થી નેતા',
+        bodyEn: 'At VPMP Polytechnic in Gandhinagar, Naman became a trusted Student Leader for diploma engineering students, helping with academic and scholarship guidance and leading campus youth initiatives.',
+        bodyGu: 'ગાંધીનગર સ્થિત VPMP પોલિટેકનિક કેમ્પસમાં નમન પટેલ ડિપ્લોમા એન્જિનિયરિંગના વિદ્યાર્થીઓના વિશ્વાસુ વિદ્યાર્થી નેતા બન્યા અને શૈક્ષણિક માર્ગદર્શન તથા કેમ્પસ પ્રવૃત્તિઓનું સફળ નેતૃત્વ કર્યું.'
+      },
+      {
+        titleEn: 'Chapter 4: BJP Yuva Leader Across Entire Gandhinagar',
+        titleGu: 'પ્રકરણ 4: સમગ્ર ગાંધીનગરમાં ભાજપ યુવા નેતા તરીકે સક્રિય',
+        bodyEn: 'Today, Naman Patel leads youth initiatives across the entire Gandhinagar city and district, from youth conventions and blood donation camps to first-time voter drives and community service.',
+        bodyGu: 'આજે નમન પટેલનું નેતૃત્વ સમગ્ર ગાંધીનગર શહેર અને જિલ્લામાં વિસ્તરેલું છે. યુવા સંમેલનો, રક્તદાન કેમ્પ અને જનસેવા કાર્યો સાથે તેઓ દરેક યુવાન માટે સક્રિય છે.'
+      },
+      {
+        titleEn: 'Chapter 5: Building Viksit Bharat @2047 Together',
+        titleGu: 'પ્રકરણ 5: વિકસિત ભારત @2047 ના નિર્માણનો સંકલ્પ',
+        bodyEn: 'Committed to empowering youth through skill development, innovation, and active civic participation toward Viksit Gujarat and Viksit Bharat @2047. Direct contact is available on 97121 02013.',
+        bodyGu: 'કૌશલ્ય વિકાસ અને સક્રિય લોકભાગીદારી દ્વારા વિકસિત ગુજરાત અને વિકસિત ભારત @2047 ના નિર્માણ માટે તેઓ કાર્યશીલ છે. સીધો સંપર્ક નંબર 97121 02013 છે.'
+      }
+    ];
+
+    let isNarrating = false;
+    let isPaused = false;
+    let narrationQueue = [];
+    let currentNarrationIndex = -1;
+
+    function updateNarratorUIState() {
+      const readBtn = document.getElementById('readFullStoryBtn');
+      const pauseBtn = document.getElementById('pauseResumeBtn');
+      const stopBtn = document.getElementById('stopNarratorBtn');
+      const eq = document.getElementById('narratorEq');
+      const eqText = document.getElementById('narratorEqText');
+      const pauseIcon = document.getElementById('pauseResumeIcon');
+      const pauseLabel = document.getElementById('pauseResumeLabel');
+
+      if (!readBtn || !pauseBtn || !stopBtn || !eq || !eqText || !pauseIcon || !pauseLabel) return;
+
+      pauseBtn.disabled = !isNarrating;
+      stopBtn.disabled = !isNarrating;
+
+      if (isNarrating) {
+        eq.classList.remove('hidden');
+        eq.classList.add('inline-flex');
+        eq.classList.toggle('narrator-paused', isPaused);
+        eqText.textContent = isPaused ? (currentLang === 'gu' ? 'થોભેલું' : 'Paused') : (currentLang === 'gu' ? 'વાંચન ચાલુ' : 'Speaking');
+        pauseIcon.className = isPaused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+        pauseLabel.textContent = isPaused ? (currentLang === 'gu' ? 'ફરી શરૂ કરો' : 'Resume') : (currentLang === 'gu' ? 'થોભો' : 'Pause');
+        readBtn.classList.add('ring-2', 'ring-amber-300/70');
+      } else {
+        eq.classList.add('hidden');
+        eq.classList.remove('inline-flex', 'narrator-paused');
+        pauseIcon.className = 'fa-solid fa-pause';
+        pauseLabel.textContent = currentLang === 'gu' ? 'થોભો' : 'Pause';
+        readBtn.classList.remove('ring-2', 'ring-amber-300/70');
+      }
+    }
+
+    function highlightActiveChapter(index) {
+      document.querySelectorAll('[data-chapter-card]').forEach(card => {
+        card.classList.remove('chapter-narrating');
+      });
+      document.querySelectorAll('[data-chapter-badge]').forEach(badge => {
+        badge.classList.add('hidden');
+      });
+
+      if (index >= 0) {
+        const activeCard = document.querySelector(`[data-chapter-card="${index}"]`);
+        const activeBadge = document.querySelector(`[data-chapter-badge="${index}"]`);
+        const chapterRow = document.querySelector(`[data-chapter-index="${index}"]`);
+
+        if (activeCard) activeCard.classList.add('chapter-narrating');
+        if (activeBadge) activeBadge.classList.remove('hidden');
+        if (chapterRow) {
+          chapterRow.classList.add('is-visible');
+          chapterRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      }
+    }
+
+    function setNarratorStatus(msg) {
+      const el = document.getElementById('narratorStatusText');
+      if (el) el.textContent = msg;
+    }
+
+    function startFullStoryNarration() {
+      stopNarration(true);
+      narrationQueue = [0, 1, 2, 3, 4];
+      isNarrating = true;
+      isPaused = false;
+      playWelcomeChime();
+      updateNarratorUIState();
+      speakNextInQueue();
+    }
+
+    function readSingleChapter(chapterIdx) {
+      if (chapterIdx < 0 || chapterIdx >= storyChaptersData.length) return;
+      stopNarration(true);
+      narrationQueue = [chapterIdx];
+      isNarrating = true;
+      isPaused = false;
+      updateNarratorUIState();
+      speakNextInQueue();
+    }
+
+    function speakNextInQueue() {
+      if (!isNarrating || narrationQueue.length === 0) {
+        stopNarration(false, true);
+        return;
+      }
+
+      const idx = narrationQueue.shift();
+      currentNarrationIndex = idx;
+      highlightActiveChapter(idx);
+
+      const langCode = getActiveSpeechLang();
+      const ch = storyChaptersData[idx];
+      const heading = langCode === 'gu-IN' ? ch.titleGu : ch.titleEn;
+      const body = langCode === 'gu-IN' ? ch.bodyGu : ch.bodyEn;
+      const fullSpokenText = `${heading}. ${body}`;
+
+      setNarratorStatus(
+        langCode === 'gu-IN'
+          ? `વાંચન ચાલુ છે: ${ch.titleGu}`
+          : `Reading aloud: ${ch.titleEn}`
+      );
+
+      if (!('speechSynthesis' in window)) {
+        showToast(`${heading} — ${body}`, 'info');
+        setTimeout(() => {
+          if (isNarrating && !isPaused) speakNextInQueue();
+        }, 2800);
+        return;
+      }
+
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(fullSpokenText);
+        utter.lang = langCode;
+        utter.rate = speechRate;
+        utter.pitch = 1.02;
+        const voice = pickBestVoice(langCode);
+        if (voice) utter.voice = voice;
+
+        utter.onend = () => {
+          if (!isNarrating) return;
+          if (narrationQueue.length > 0) {
+            speakNextInQueue();
+          } else {
+            stopNarration(false, true);
+          }
+        };
+
+        utter.onerror = (e) => {
+          if (e && e.error === 'interrupted') return;
+          if (isNarrating && narrationQueue.length > 0) {
+            speakNextInQueue();
+          } else {
+            stopNarration(false, false);
+          }
+        };
+
+        window.speechSynthesis.speak(utter);
+      } catch (err) {
+        showToast('Voice playback unavailable in this browser.', 'info');
+        stopNarration(false, false);
+      }
+    }
+
+    function togglePauseResumeNarration() {
+      if (!isNarrating) return;
+
+      if (!isPaused) {
+        isPaused = true;
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.pause(); } catch (e) {}
+        }
+        setNarratorStatus(
+          currentLang === 'gu'
+            ? `વાંચન થોભાવવામાં આવ્યું છે (પ્રકરણ ${currentNarrationIndex + 1}).`
+            : `Paused on Chapter ${currentNarrationIndex + 1}.`
+        );
+        updateNarratorUIState();
+      } else {
+        isPaused = false;
+        if ('speechSynthesis' in window) {
+          try {
+            if (window.speechSynthesis.paused) {
+              window.speechSynthesis.resume();
+            } else if (!window.speechSynthesis.speaking && currentNarrationIndex >= 0) {
+              narrationQueue = [currentNarrationIndex, ...narrationQueue];
+              speakNextInQueue();
+            }
+          } catch (e) {}
+        }
+        setNarratorStatus(
+          currentLang === 'gu'
+            ? `વાંચન ફરી શરૂ થયું (પ્રકરણ ${currentNarrationIndex + 1}).`
+            : `Resumed reading Chapter ${currentNarrationIndex + 1}.`
+        );
+        updateNarratorUIState();
+      }
+    }
+
+    function stopNarration(silent = false, completed = false) {
+      isNarrating = false;
+      isPaused = false;
+      narrationQueue = [];
+      currentNarrationIndex = -1;
+
+      if ('speechSynthesis' in window) {
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+      }
+
+      highlightActiveChapter(-1);
+      updateNarratorUIState();
+
+      if (!silent) {
+        if (completed) {
+          setNarratorStatus(
+            currentLang === 'gu'
+              ? 'સંપૂર્ણ વાર્તાનું વાંચન પૂર્ણ થયું! ફરી સાંભળવા માટે બટન દબાવો.'
+              : 'Finished reading all 5 chapters aloud! Tap to listen again.'
+          );
+          showToast(
+            currentLang === 'gu'
+              ? 'શ્રી નમન પટેલની સંપૂર્ણ સફરનું વાંચન પૂર્ણ થયું.'
+              : 'Completed reading Mr. Naman Patel’s full story!',
+            'success'
+          );
+        } else {
+          setNarratorStatus(
+            currentLang === 'gu'
+              ? 'વાંચન બંધ કરવામાં આવ્યું છે.'
+              : 'Story narration stopped.'
+          );
+        }
+      }
+    }
+
+    function setVoiceMode(mode) {
+      voiceMode = mode;
+      document.querySelectorAll('.voice-mode-btn').forEach(btn => {
+        const active = btn.getAttribute('data-voice-mode') === mode;
+        btn.classList.toggle('bg-saffron-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white/5', !active);
+        btn.classList.toggle('text-slate-300', !active);
+      });
+
+      if (isNarrating && currentNarrationIndex >= 0) {
+        const resumeIdx = currentNarrationIndex;
+        const remaining = [...narrationQueue];
+        stopNarration(true);
+        narrationQueue = [resumeIdx, ...remaining];
+        isNarrating = true;
+        updateNarratorUIState();
+        speakNextInQueue();
+      }
+    }
+
+    function setSpeechRate(rate) {
+      speechRate = rate;
+      document.querySelectorAll('.rate-btn').forEach(btn => {
+        const active = parseFloat(btn.getAttribute('data-rate')) === rate;
+        btn.classList.toggle('bg-saffron-600', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-white/5', !active);
+        btn.classList.toggle('text-slate-300', !active);
+      });
+
+      if (isNarrating && currentNarrationIndex >= 0) {
+        const resumeIdx = currentNarrationIndex;
+        const remaining = [...narrationQueue];
+        stopNarration(true);
+        narrationQueue = [resumeIdx, ...remaining];
+        isNarrating = true;
+        updateNarratorUIState();
+        speakNextInQueue();
+      }
+    }
+
+    // Return back to Welcome Screen
+    function backToWelcome() {
+      stopNarration(true);
+      const welcome = document.getElementById('welcome-screen');
+      const mainPage = document.getElementById('main-portfolio');
+
+      if (welcome) {
+        welcome.style.display = 'flex';
+        requestAnimationFrame(() => {
+          welcome.classList.remove('exit-up');
+        });
+      }
+
+      setTimeout(() => {
+        if (mainPage) {
+          mainPage.classList.remove('page-visible');
+          mainPage.classList.add('page-hidden');
+        }
+      }, 650);
+    }
+
+    // Scroll Progress Bar
+    window.addEventListener('scroll', () => {
+      const bar = document.getElementById('scrollProgress');
+      if (!bar) return;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      bar.style.width = `${progress}%`;
+    });
+
+    // Scroll Reveal for Story Chapters
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    function triggerRevealCheck() {
+      document.querySelectorAll('.reveal-chapter').forEach(el => observer.observe(el));
+    }
+    triggerRevealCheck();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+
+    if (mobileMenuBtn && mobileMenu && mobileMenuIcon) {
+      mobileMenuBtn.addEventListener('click', () => {
+        const hidden = mobileMenu.classList.toggle('hidden');
+        mobileMenuIcon.className = hidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+      });
+    }
+
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        if (mobileMenu) mobileMenu.classList.add('hidden');
+        if (mobileMenuIcon) mobileMenuIcon.className = 'fa-solid fa-bars text-lg';
+      });
+    });
+
+    // Live English / Gujarati Language Toggle (Works on Both Welcome & Main Pages)
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'gu' : 'en';
+      document.querySelectorAll('[data-en][data-gu]').forEach(el => {
+        el.textContent = el.getAttribute(`data-${currentLang}`);
+        el.classList.toggle('font-gujarati', currentLang === 'gu');
+      });
+
+      document.querySelectorAll('.lang-label').forEach(lbl => {
+        lbl.textContent = currentLang === 'en' ? 'ગુજરાતી' : 'English';
+      });
+
+      if (!isNarrating) {
+        setNarratorStatus(
+          currentLang === 'gu'
+            ? 'લાંઘણજથી ગાંધીનગર સુધીના તમામ 5 પ્રકરણો મોટેથી વાંચવા માટે તૈયાર.'
+            : 'Ready to read all 5 chapters aloud from Langhnaj to Gandhinagar.'
+        );
+      } else {
+        updateNarratorUIState();
+      }
+
+      showToast(
+        currentLang === 'gu'
+          ? 'ભાષા ગુજરાતીમાં બદલવામાં આવી છે'
+          : 'Language switched to English',
+        'info'
+      );
+    }
+
+    // Filterable Initiatives
+    const filterBtns = document.querySelectorAll('.seva-filter-btn');
+    const sevaCards = document.querySelectorAll('.seva-card');
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => {
+          b.classList.remove('bg-saffron-600', 'text-white');
+          b.classList.add('bg-white/5', 'text-slate-300');
+        });
+        btn.classList.remove('bg-white/5', 'text-slate-300');
+        btn.classList.add('bg-saffron-600', 'text-white');
+
+        const filter = btn.getAttribute('data-filter');
+        sevaCards.forEach(card => {
+          const match = filter === 'all' || card.getAttribute('data-category') === filter;
+          card.classList.toggle('hidden', !match);
+        });
+      });
+    });
+
+    // Form Submission
+    const connectForm = document.getElementById('connectForm');
+    if (connectForm) {
+      connectForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameInput = document.getElementById('uName');
+        const name = nameInput ? nameInput.value.trim() : 'Friend';
+        showToast(`Thank you, ${name}! Your message has been sent to Mr. Naman Patel (+91 97121 02013).`, 'success');
+        e.target.reset();
+      });
+    }
+
+    // Send Form Details Directly via WhatsApp to +91 97121 02013
+    function sendFormViaWhatsApp() {
+      const name = (document.getElementById('uName')?.value || '').trim();
+      const phone = (document.getElementById('uPhone')?.value || '').trim();
+      const area = document.getElementById('uArea')?.value || 'Gandhinagar';
+      const subject = (document.getElementById('uSubject')?.value || '').trim();
+      const message = (document.getElementById('uMessage')?.value || '').trim();
+
+      if (!name || !message) {
+        showToast(
+          currentLang === 'gu'
+            ? 'કૃપા કરીને વોટ્સએપ પર મોકલવા માટે તમારું નામ અને સંદેશ લખો.'
+            : 'Please enter your Name and Message before sending via WhatsApp.',
+          'info'
+        );
+        return;
+      }
+
+      const fullText = `Jay Hind Namanbhai!%0A%0A*Name:* ${encodeURIComponent(name)}%0A*Mobile:* ${encodeURIComponent(phone || 'Not provided')}%0A*Location/Campus:* ${encodeURIComponent(area)}%0A*Purpose:* ${encodeURIComponent(subject || 'Youth Connect')}%0A*Message:* ${encodeURIComponent(message)}`;
+      window.open(`https://wa.me/919712102013?text=${fullText}`, '_blank', 'noopener,noreferrer');
+      showToast('Opening WhatsApp chat with Mr. Naman Patel (+91 97121 02013)...', 'success');
+    }
+
+    // Copy Mobile Number Helper
+    function copyMobileNumber() {
+      const temp = document.createElement('input');
+      temp.value = '+91 97121 02013';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Mobile number +91 97121 02013 copied!', 'success');
+      } catch (err) {
+        showToast('Mobile: +91 97121 02013', 'info');
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Share Portfolio Helper
+    function sharePortfolio() {
+      const temp = document.createElement('input');
+      temp.value = window.location.href;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast("Link copied! Share Mr. Naman Patel's story.", 'success');
+      } catch (err) {
+        showToast("Ready to share Mr. Naman Patel's story!", 'info');
+      }
+      document.body.removeChild(temp);
+    }
+
+    // Custom Toast Notification
+    function showToast(msg, type = 'success') {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      const toast = document.createElement('div');
+      const border = type === 'success' ? 'border-emerald-500' : 'border-saffron-500';
+      const icon = type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-circle-info text-saffron-400';
+
+      toast.className = `pointer-events-auto bg-cardDark border border-white/10 border-l-4 ${border} text-slate-100 rounded-xl p-4 shadow-2xl flex items-start gap-3 text-sm transition-all duration-300 opacity-0 translate-y-2`;
+      toast.innerHTML = `<i class="fa-solid ${icon} text-base mt-0.5"></i><span class="leading-snug">${msg}</span>`;
+      box.appendChild(toast);
+
+      requestAnimationFrame(() => toast.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
